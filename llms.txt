@@ -1,0 +1,17 @@
+# UnlimitedBD MCP Gateway
+
+> Route explicitly allowlisted read-only MCP calls to operator-selected trusted local subprocess servers through one local stdio gateway.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Implementation](server.py)
+- [Core](core.py)
+- [Core tests](test_core.py)
+- [Protocol tests](test_protocol.py)
+- [License](LICENSE)
+
+Inputs: An operator-reviewed startup JSON allowlist of route aliases, local Python script paths and exact tool names. Client supplies only an alias and bounded JSON arguments.
+Outputs: Allowlisted route metadata and structured downstream tool results, or a generic refusal/error.
+Limits: Read-only local subprocess gateway v0.1. Not a sandbox, remote transport, identity provider or production authorization boundary; upstream code and configured scripts must be trusted. Read-only annotations are declarations, not proof. Never accepts script paths, shell commands or downstream tool names from a tool call. No arbitrary HTTP endpoints or write operations.

@@ -1,0 +1,14 @@
+{
+  "routes": [
+    {
+      "alias": "status",
+      "script": "fixture_server.py",
+      "tool": "demo_status"
+    },
+    {
+      "alias": "blocked",
+      "script": "fixture_server.py",
+      "tool": "demo_mutating"
+    }
+  ]
+}
